@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brutal Burgers | Hambúrgueres Artesanais</title>
+  <meta name="description" content="Peça os melhores hambúrgueres, combos, batatas fritas e bebidas na Brutal Burgers. Site rápido, moderno e responsivo com carrinho funcional." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --panel: #171718;
+      --panel-2: #1f1f21;
+      --text: #f5f5f5;
+      --muted: #b8b8b8;
+      --red: #e52323;
+      --red-dark: #b71717;
+      --yellow: #ffca28;
+      --yellow-soft: #ffd95a;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(229,35,35,0.16), transparent 20%),
+        radial-gradient(circle at left bottom, rgba(255,202,40,0.12), transparent 25%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input, textarea { font: inherit; }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(10,10,10,0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      font-size: 1.1rem;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--red), var(--yellow));
+      color: #111;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover { color: var(--yellow); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      color: #111;
+      background: linear-gradient(135deg, var(--yellow), #ffb300);
+      box-shadow: 0 12px 30px rgba(255, 193, 7, 0.25);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      box-shadow: 0 12px 30px rgba(229, 35, 35, 0.28);
+    }
+
+    .btn-dark {
+      background: #111;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #131314;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight: 800;
+    }
+
+    .cart-count {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      color: #111;
+      font-size: 0.85rem;
+    }
+
+    .hero {
+      padding: 40px 0 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 30px;
+      align-items: center;
+      min-height: 72vh;
+    }
+
+    .hero-copy {
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--yellow);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(2.6rem, 5vw, 5rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-copy p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      min-width: 150px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--yellow);
+      margin-bottom: 4px;
+    }
+
+    .hero-visual {
+      position: relative;
+      animation: floatIn 1s ease both;
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      min-height: 560px;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-badge {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      background: rgba(15,15,16,0.9);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      max-width: 280px;
+    }
+
+    .hero-badge strong {
+      color: var(--yellow);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    section {
+      padding: 38px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 700px;
+      color: var(--muted);
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .category-card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 18px;
+      text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,202,40,0.35);
+    }
+
+    .category-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(229,35,35,0.22), rgba(255,202,40,0.22));
+      color: var(--yellow);
+      font-size: 1.5rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #161617;
+      color: var(--muted);
+      padding: 12px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: linear-gradient(135deg, var(--red), #ff6d00);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .menu-card {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, var(--panel), #121214);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,202,40,0.35);
+    }
+
+    .menu-thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .menu-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .menu-card:hover .menu-thumb img { transform: scale(1.05); }
+
+    .menu-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: rgba(255,202,40,0.12);
+      color: var(--yellow);
+      border: 1px solid rgba(255,202,40,0.14);
+    }
+
+    .menu-body h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .menu-body p {
+      margin: 0;
+      color: var(--muted);
+      min-height: 66px;
+    }
+
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: auto;
+    }
+
+    .price {
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--yellow);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) 390px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, var(--panel), #131314);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .cart-header,
+    .checkout-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 450px;
+      overflow: auto;
+      padding-right: 6px;
+    }
+
+    .cart-empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 28px 12px;
+      border: 1px dashed rgba(255,255,255,0.14);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .cart-item img {
+      width: 76px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .cart-item h4 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .cart-item small {
+      color: var(--muted);
+    }
+
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: #101011;
+    }
+
+    .qty-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .qty-value {
+      min-width: 36px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .remove-btn {
+      border: 0;
+      background: transparent;
+      color: #ff8a80;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .summary {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .summary-line,
+    .summary-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .summary-line { color: var(--muted); }
+    .summary-total {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--yellow);
+    }
+
+    .checkout-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-weight: 700;
+      color: #f1f1f1;
+      font-size: 0.95rem;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #101011;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(255,202,40,0.45);
+      box-shadow: 0 0 0 4px rgba(255,202,40,0.12);
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .checkout-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: linear-gradient(180deg, var(--panel), #131314);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .feature-card i {
+      color: var(--yellow);
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 { margin: 0 0 10px; }
+    .feature-card p { margin: 0; color: var(--muted); }
+
+    footer {
+      margin-top: 30px;
+      background: #0b0b0c;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 24px;
+      padding: 34px 0;
+    }
+
+    .footer-brand p,
+    .footer-col p,
+    .footer-col a {
+      color: var(--muted);
+      margin: 8px 0;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .socials a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #151516;
+      border: 1px solid var(--border);
+      transition: 0.25s ease;
+    }
+
+    .socials a:hover {
+      background: var(--red);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      padding: 0 0 26px;
+      color: #9b9b9b;
+      font-size: 0.92rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 18px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .floating-cart-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, var(--yellow), #ffb300);
+      color: #111;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(26px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .layout-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .categories,
+      .features,
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-card { min-height: 460px; }
+    }
+
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 14px; }
+      .hero { padding-top: 24px; }
+      .categories,
+      .features,
+      .menu-grid { grid-template-columns: 1fr; }
+      .hero-card { min-height: 360px; }
+      .hero-badge { position: static; margin: 16px; }
+      .floating-cart-btn { display: inline-flex; }
+      .container { width: min(100% - 22px, var(--max)); }
+      h1 { font-size: clamp(2.3rem, 12vw, 4rem); }
+      .panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="Brutal Burgers - início">
+        <span class="brand-badge"><i class="fa-solid fa-burger"></i></span>
+        <span>BRUTAL BURGERS</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#categorias">Categorias</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#vantagens">Destaques</a>
+        <a href="#checkout">Checkout</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#checkout" class="btn btn-secondary">Pedir Agora</a>
+        <button class="cart-pill" id="cartShortcut" aria-label="Abrir carrinho">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span>Carrinho</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><i class="fa-solid fa-fire"></i> Sabor extremo entregue na sua porta</span>
+          <h1>Hambúrgueres <span style="color: var(--yellow);">brutais</span> para quem leva fome a sério.</h1>
+          <p>
+            Monte seu pedido em segundos com um cardápio irresistível de hambúrgueres artesanais, combos generosos,
+            batatas crocantes, bebidas geladas e promoções exclusivas.
+          </p>
+          <div class="hero-actions">
+            <a href="#cardapio" class="btn btn-primary">Ver Cardápio</a>
+            <a href="#checkout" class="btn btn-secondary">Pedir Agora</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>25min</strong>
+              <span>Entrega média</span>
+            </div>
+            <div class="stat">
+              <strong>4.9/5</strong>
+              <span>Avaliação dos clientes</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Ingredientes selecionados</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80" alt="Hambúrguer artesanal suculento com queijo e bacon" />
+            <div class="hero-badge">
+              <strong>Brutal Smash Bacon</strong>
+              <span>Pão brioche, blend artesanal, cheddar cremoso, bacon crocante e molho da casa.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categorias" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Categorias</h2>
+            <p>Explore as melhores opções da casa e encontre sua combinação perfeita.</p>
+          </div>
+        </div>
+        <div class="categories">
+          <a href="#cardapio" class="category-card" data-filter-link="Hambúrgueres">
+            <div class="category-icon"><i class="fa-solid fa-burger"></i></div>
+            <h3>Hambúrgueres</h3>
+            <p>Suculentos, artesanais e irresistíveis.</p>
+          </a>
+          <a href="#cardapio" class="category-card" data-filter-link="Batatas fritas">
+            <div class="category-icon"><i class="fa-solid fa-bacon"></i></div>
+            <h3>Batatas fritas</h3>
+            <p>Crocância perfeita com toppings incríveis.</p>
+          </a>
+          <a href="#cardapio" class="category-card" data-filter-link="Bebidas">
+            <div class="category-icon"><i class="fa-solid fa-glass-water"></i></div>
+            <h3>Bebidas</h3>
+            <p>Refrescância para completar seu pedido.</p>
+          </a>
+          <a href="#cardapio" class="category-card" data-filter-link="Combos">
+            <div class="category-icon"><i class="fa-solid fa-box-open"></i></div>
+            <h3>Combos</h3>
+            <p>Mais sabor e melhor custo-benefício.</p>
+          </a>
+          <a href="#cardapio" class="category-card" data-filter-link="Promoções">
+            <div class="category-icon"><i class="fa-solid fa-tags"></i></div>
+            <h3>Promoções</h3>
+            <p>Ofertas especiais por tempo limitado.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Nosso cardápio</h2>
+            <p>Escolha seus favoritos e adicione ao carrinho com um clique.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" aria-label="Filtros do cardápio">
+          <button class="filter-btn active" data-filter="Todos">Todos</button>
+          <button class="filter-btn" data-filter="Hambúrgueres">Hambúrgueres</button>
+          <button class="filter-btn" data-filter="Batatas fritas">Batatas fritas</button>
+          <button class="filter-btn" data-filter="Bebidas">Bebidas</button>
+          <button class="filter-btn" data-filter="Combos">Combos</button>
+          <button class="filter-btn" data-filter="Promoções">Promoções</button>
+        </div>
+
+        <div class="layout-grid">
+          <div>
+            <div class="menu-grid" id="menuGrid"></div>
+          </div>
+
+          <aside class="panel" id="cartPanel" aria-label="Carrinho de compras">
+            <div class="cart-header">
+              <h3 style="margin:0;">Seu carrinho</h3>
+              <span class="tag"><i class="fa-solid fa-bag-shopping"></i>&nbsp; Pedido</span>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="summary">
+              <div class="summary-line">
+                <span>Subtotal</span>
+                <strong id="subtotal">R$ 0,00</strong>
+              </div>
+              <div class="summary-line">
+                <span>Entrega</span>
+                <strong id="deliveryFee">R$ 7,00</strong>
+              </div>
+              <div class="summary-total">
+                <span>Total</span>
+                <span id="total">R$ 0,00</span>
+              </div>
+              <a href="#checkout" class="btn btn-primary" style="display:block; text-align:center;">Ir para checkout</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="vantagens" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Por que pedir na Brutal Burgers?</h2>
+            <p>Velocidade, qualidade e experiência premium em cada pedido.</p>
+          </div>
+        </div>
+        <div class="features">
+          <div class="feature-card">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>Preparo rápido</h3>
+            <p>Produção ágil sem abrir mão do sabor, ideal para matar a fome com qualidade.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fa-solid fa-star"></i>
+            <h3>Ingredientes premium</h3>
+            <p>Pães macios, carnes selecionadas, queijo cremoso e molhos especiais feitos na casa.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fa-solid fa-motorcycle"></i>
+            <h3>Entrega eficiente</h3>
+            <p>Seu pedido sai quente da chapa e chega com agilidade para manter a experiência brutal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checkout" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Checkout</h2>
+            <p>Preencha os dados para finalizar seu pedido e enviar diretamente para o WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="layout-grid">
+          <div class="panel">
+            <div class="checkout-header">
+              <h3 style="margin:0;">Dados do pedido</h3>
+              <span class="tag"><i class="fa-solid fa-credit-card"></i>&nbsp; Finalização</span>
+            </div>
+
+            <form class="checkout-form" id="checkoutForm">
+              <div class="field">
+                <label for="customerName">Nome</label>
+                <input type="text" id="customerName" name="customerName" placeholder="Digite seu nome completo" required />
+              </div>
+
+              <div class="field">
+                <label for="customerPhone">Telefone</label>
+                <input type="tel" id="customerPhone" name="customerPhone" placeholder="(11) 99999-9999" required />
+              </div>
+
+              <div class="field">
+                <label for="customerAddress">Endereço de entrega</label>
+                <input type="text" id="customerAddress" name="customerAddress" placeholder="Rua, número, bairro e referência" required />
+              </div>
+
+              <div class="field">
+                <label for="customerNotes">Observações do pedido</label>
+                <textarea id="customerNotes" name="customerNotes" placeholder="Ex.: sem cebola, ponto da carne, troco para 100..."></textarea>
+              </div>
+
+              <p class="checkout-note">Ao finalizar, seu pedido será enviado automaticamente para o WhatsApp da loja para confirmação.</p>
+
+              <button type="submit" class="btn btn-secondary">Finalizar pedido no WhatsApp</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0;">Resumo final</h3>
+            <div id="checkoutSummary"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand" style="margin-bottom: 12px;">
+          <span class="brand-badge"><i class="fa-solid fa-burger"></i></span>
+          <span>BRUTAL BURGERS</span>
+        </div>
+        <p>Hambúrgueres artesanais, combos monstruosos e entrega rápida para transformar sua fome em experiência.</p>
+        <div class="socials" aria-label="Redes sociais">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://maps.google.com" target="_blank" rel="noopener" aria-label="Localização"><i class="fa-solid fa-location-dot"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Horário</h4>
+        <p>Seg a Qui: 18h às 23h</p>
+        <p>Sex a Dom: 18h à 0h</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Localização</h4>
+        <p>Av. Brutal Burger, 777</p>
+        <p>Centro - São Paulo/SP</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <p>(11) 99999-9999</p>
+        <p>pedido@brutalburgers.com</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      © 2026 Brutal Burgers. Todos os direitos reservados. Site pronto para publicação em Netlify ou qualquer hospedagem estática.
+    </div>
+  </footer>
+
+  <button class="floating-cart-btn" id="floatingCartBtn" aria-label="Ir para carrinho">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span id="floatingCartText">Carrinho (0)</span>
+  </button>
+
+  <script>
+    const WHATSAPP_NUMBER = '5511999999999';
+    const DELIVERY_FEE = 7;
+
+    const products = [
+      {
+        id: 'burger-1',
+        category: 'Hambúrgueres',
+        name: 'Brutal Smash Bacon',
+        description: 'Blend de 180g, cheddar cremoso, bacon crocante, cebola caramelizada e molho brutal no pão brioche.',
+        price: 32.9,
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80',
+        badge: 'Mais pedido'
+      },
+      {
+        id: 'burger-2',
+        category: 'Hambúrgueres',
+        name: 'Double Monster',
+        description: 'Dois blends artesanais, queijo prato, picles, alface crocante e maionese defumada.',
+        price: 38.9,
+        image: 'https://images.unsplash.com/photo-1550317138-10000687a72b?auto=format&fit=crop&w=1200&q=80',
+        badge: 'Brutal'
+      },
+      {
+        id: 'burger-3',
+        category: 'Hambúrgueres',
+        name: 'Chicken Fire Crunch',
+        description: 'Frango empanado crocante, cheddar, alface, tomate e molho picante especial.',
+        price: 29.9,
+        image: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=1200&q=80',
+        badge: 'Picante'
+      },
+      {
+        id: 'fries-1',
+        category: 'Batatas fritas',
+        name: 'Batata Supreme Cheddar',
+        description: 'Batatas fritas crocantes com cheddar cremoso, bacon em cubos e cebolinha.',
+        price: 18.9,
+        image: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=1200&q=80',
+        badge: 'Crocante'
+      },
+      {
+        id: 'fries-2',
+        category: 'Batatas fritas',
+        name: 'Batata Rústica Brutal',
+        description: 'Batatas rústicas temperadas com páprica, ervas e molho da casa.',
+        price: 16.9,
+        image: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=1200&q=80',
+        badge: 'Especial'
+      },
+      {
+        id: 'drink-1',
+        category: 'Bebidas',
+        name: 'Refrigerante Lata',
+        description: 'Escolha entre Coca-Cola, Guaraná, Sprite ou Fanta. Lata 350ml bem gelada.',
+        price: 7.9,
+        image: 'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=1200&q=80',
+        badge: 'Gelado'
+      },
+      {
+        id: 'drink-2',
+        category: 'Bebidas',
+        name: 'Milkshake Chocolate',
+        description: 'Milkshake cremoso com sorvete premium, calda intensa e chantilly.',
+        price: 15.9,
+        image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=1200&q=80',
+        badge: 'Doce'
+      },
+      {
+        id: 'combo-1',
+        category: 'Combos',
+        name: 'Combo Brutal Clássico',
+        description: '1 Smash Bacon + batata cheddar + refrigerante lata.',
+        price: 49.9,
+        image: 'https://images.unsplash.com/photo-1512152272829-e3139592d56f?auto=format&fit=crop&w=1200&q=80',
+        badge: 'Economize'
+      },
+      {
+        id: 'combo-2',
+        category: 'Combos',
+        name: 'Combo Casal Monstro',
+        description: '2 burgers artesanais, 2 batatas grandes e 2 refrigerantes.',
+        price: 89.9,
+        image: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1200&q=80',
+        badge: 'Compartilhe'
+      },
+      {
+        id: 'promo-1',
+        category: 'Promoções',
+        name: 'Quarta Insana',
+        description: 'Na compra de 2 Smash Burgers, ganhe 1 porção de fritas tradicional.',
+        price: 59.9,
+        image: 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=1200&q=80',
+        badge: 'Oferta'
+      },
+      {
+        id: 'promo-2',
+        category: 'Promoções',
+        name: 'Combo Happy Hour',
+        description: 'Burger especial + fritas + bebida com preço promocional até 20h.',
+        price: 42.9,
+        image: 'https://images.unsplash.com/photo-1549611016-3a70d82b5040?auto=format&fit=crop&w=1200&q=80',
+        badge: 'Limitado'
+      }
+    ];
+
+    const state = {
+      filter: 'Todos',
+      cart: []
+    };
+
+    const menuGrid = document.getElementById('menuGrid');
+    const cartItems = document.getElementById('cartItems');
+    const subtotalEl = document.getElementById('subtotal');
+    const totalEl = document.getElementById('total');
+    const deliveryFeeEl = document.getElementById('deliveryFee');
+    const cartCountEl = document.getElementById('cartCount');
+    const checkoutSummary = document.getElementById('checkoutSummary');
+    const floatingCartText = document.getElementById('floatingCartText');
+
+    deliveryFeeEl.textContent = formatCurrency(DELIVERY_FEE);
+
+    function formatCurrency(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function renderMenu() {
+      const filtered = state.filter === 'Todos'
+        ? products
+        : products.filter(product => product.category === state.filter);
+
+      menuGrid.innerHTML = filtered.map(product => `
+        <article class="menu-card reveal visible">
+          <div class="menu-thumb">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" />
+          </div>
+          <div class="menu-body">
+            <span class="tag">${product.badge}</span>
+            <h3>${product.name}</h3>
+            <p>${product.description}</p>
+            <div class="menu-footer">
+              <span class="price">${formatCurrency(product.price)}</span>
+              <button class="btn btn-secondary" onclick="addToCart('${product.id}')">Adicionar ao Carrinho</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(productId) {
+      const existing = state.cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        const product = products.find(item => item.id === productId);
+        state.cart.push({ ...product, quantity: 1 });
+      }
+      renderCart();
+    }
+
+    function updateQuantity(productId, change) {
+      const item = state.cart.find(entry => entry.id === productId);
+      if (!item) return;
+      item.quantity += change;
+      if (item.quantity <= 0) {
+        removeItem(productId);
+      } else {
+        renderCart();
+      }
+    }
+
+    function removeItem(productId) {
+      state.cart = state.cart.filter(item => item.id !== productId);
+      renderCart();
+    }
+
+    function getSubtotal() {
+      return state.cart.reduce((total, item) => total + item.price * item.quantity, 0);
+    }
+
+    function getTotal() {
+      const subtotal = getSubtotal();
+      return subtotal > 0 ? subtotal + DELIVERY_FEE : 0;
+    }
+
+    function renderCart() {
+      if (!state.cart.length) {
+        cartItems.innerHTML = `
+          <div class="cart-empty">
+            <i class="fa-solid fa-burger" style="font-size: 1.6rem; color: var(--yellow); margin-bottom: 10px;"></i>
+            <p style="margin:0;">Seu carrinho está vazio. Adicione itens do cardápio para começar seu pedido.</p>
+          </div>
+        `;
+      } else {
+        cartItems.innerHTML = state.cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}" />
+            <div>
+              <div class="cart-item-top">
+                <div>
+                  <h4>${item.name}</h4>
+                  <small>${formatCurrency(item.price)} cada</small>
+                </div>
+                <button class="remove-btn" onclick="removeItem('${item.id}')">Remover</button>
+              </div>
+              <div class="cart-controls">
+                <div class="qty-box" aria-label="Controle de quantidade">
+                  <button class="qty-btn" onclick="updateQuantity('${item.id}', -1)">−</button>
+                  <span class="qty-value">${item.quantity}</span>
+                  <button class="qty-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
+                </div>
+                <strong>${formatCurrency(item.price * item.quantity)}</strong>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const itemCount = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+      const subtotal = getSubtotal();
+      const total = getTotal();
+
+      subtotalEl.textContent = formatCurrency(subtotal);
+      totalEl.textContent = formatCurrency(total);
+      cartCountEl.textContent = itemCount;
+      floatingCartText.textContent = `Carrinho (${itemCount})`;
+      renderCheckoutSummary();
+    }
+
+    function renderCheckoutSummary() {
+      if (!state.cart.length) {
+        checkoutSummary.innerHTML = `
+          <div class="cart-empty">
+            <p style="margin:0;">Nenhum item selecionado ainda.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const lines = state.cart.map(item => `
+        <div class="summary-line">
+          <span>${item.quantity}x ${item.name}</span>
+          <strong>${formatCurrency(item.price * item.quantity)}</strong>
+        </div>
+      `).join('');
+
+      checkoutSummary.innerHTML = `
+        ${lines}
+        <div class="summary" style="margin-top: 16px;">
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <strong>${formatCurrency(getSubtotal())}</strong>
+          </div>
+          <div class="summary-line">
+            <span>Entrega</span>
+            <strong>${formatCurrency(DELIVERY_FEE)}</strong>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span>${formatCurrency(getTotal())}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectFilter(filter) {
+      state.filter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderMenu();
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectFilter(btn.dataset.filter));
+    });
+
+    document.querySelectorAll('[data-filter-link]').forEach(link => {
+      link.addEventListener('click', () => {
+        const filter = link.dataset.filterLink;
+        setTimeout(() => selectFilter(filter), 100);
+      });
+    });
+
+    document.getElementById('checkoutForm').addEventListener('submit', event => {
+      event.preventDefault();
+
+      if (!state.cart.length) {
+        alert('Seu carrinho está vazio. Adicione produtos antes de finalizar o pedido.');
+        return;
+      }
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const address = document.getElementById('customerAddress').value.trim();
+      const notes = document.getElementById('customerNotes').value.trim();
+
+      if (!name || !phone || !address) {
+        alert('Preencha nome, telefone e endereço para continuar.');
+        return;
+      }
+
+      const itemsText = state.cart.map(item => `• ${item.quantity}x ${item.name} - ${formatCurrency(item.price * item.quantity)}`).join('%0A');
+      const subtotal = formatCurrency(getSubtotal());
+      const delivery = formatCurrency(DELIVERY_FEE);
+      const total = formatCurrency(getTotal());
+      const observationText = notes ? notes : 'Sem observações';
+
+      const message = `🍔 *Novo Pedido - Brutal Burgers*%0A%0A` +
+        `*Cliente:* ${encodeURIComponent(name)}%0A` +
+        `*Telefone:* ${encodeURIComponent(phone)}%0A` +
+        `*Endereço:* ${encodeURIComponent(address)}%0A` +
+        `*Observações:* ${encodeURIComponent(observationText)}%0A%0A` +
+        `*Itens do pedido:*%0A${itemsText}%0A%0A` +
+        `*Subtotal:* ${encodeURIComponent(subtotal)}%0A` +
+        `*Entrega:* ${encodeURIComponent(delivery)}%0A` +
+        `*Total:* ${encodeURIComponent(total)}`;
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+      window.open(whatsappUrl, '_blank');
+    });
+
+    document.getElementById('cartShortcut').addEventListener('click', () => {
+      document.getElementById('cartPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('floatingCartBtn').addEventListener('click', () => {
+      document.getElementById('cartPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    renderMenu();
+    renderCart();
+
+    window.addToCart = addToCart;
+    window.updateQuantity = updateQuantity;
+    window.removeItem = removeItem;
+  </script>
+</body>
+</html>
